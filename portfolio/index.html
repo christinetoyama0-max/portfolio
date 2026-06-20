@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christine Toyama | Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <img src="imagens/sua-foto.png" alt="Foto de Christine" class="profile-img">
+
+        <h1>Christine Toyama</h1>
+        <p class="subtitle">Transição para Tecnologia</p>
+
+        <div class="links">
+            <a href="https://www.linkedin.com/in/christinemtoyama/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/christinetoyama0-max" target="_blank">GitHub</a>
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="content">
+
+        <section class="fade-in">
+            <h2>Sobre mim</h2>
+            <p>
+                Sou em transição para tecnologia, com interesse em desenvolvimento web,
+                dados e inteligência artificial.
+            </p>
+        </section>
+
+        <section class="fade-in delay-1">
+            <h2>Conhecimentos</h2>
+            <ul>
+                <li>HTML e CSS</li>
+                <li>Python iniciante</li>
+                <li>Pandas</li>
+                <li>Lógica de programação</li>
+            </ul>
+        </section>
+
+        <section class="fade-in delay-2">
+            <h2>Em desenvolvimento</h2>
+            <ul>
+                <li>JavaScript</li>
+                <li>Projetos com dados</li>
+                <li>Machine Learning</li>
+            </ul>
+        </section>
+
+        <!-- CONTATO -->
+        <section class="fade-in delay-3 contact">
+            <h2>Deixe seu contato</h2>
+            <p>Preencha os dados e entrarei em contato.</p>
+
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Seu nome" required>
+                <input type="email" id="email" placeholder="Seu e-mail" required>
+                <textarea id="message" placeholder="Sua mensagem" rows="4"></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+
+    </main>
+
+</div>
+
+<!-- SCRIPT DO CONTATO -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const whatsappNumber = "551198200000";
+
+    const whatsappText =
+        `Olá Christine!%0A` +
+        `Nome: ${name}%0A` +
+        `Email: ${email}%0A` +
+        `Mensagem: ${message}`;
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
+    const mailto = `mailto:christinetoyama0@gmail.com?subject=Contato do Portfólio - ${name}&body=Nome: ${name}%0AEmail: ${email}%0AMensagem: ${message}`;
+
+    window.open(whatsappURL, "_blank");
+    window.location.href = mailto;
+});
+</script>
+
+</body>
+</html>
